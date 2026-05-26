@@ -165,13 +165,14 @@ function writeFileIfMissing(filePath, content) {
   fs.writeFileSync(filePath, content, "utf8");
 }
 
-function initGit(targetPath) {
+export function initGit(targetPath) {
   const gitDir = path.join(targetPath, ".git");
   if (fs.existsSync(gitDir)) return "git already initialized";
-  fs.mkdirSync(gitDir, { recursive: true });
-  writeFileIfMissing(path.join(gitDir, "HEAD"), "ref: refs/heads/main\n");
-  writeFileIfMissing(path.join(gitDir, "config"), "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tlogallrefupdates = true\n");
-  return "git initialized (filesystem bootstrap)";
+  const result = spawnSync("git", ["init", targetPath], { stdio: "ignore" });
+  if (result.status !== 0) {
+    throw new Error(`git init failed in ${targetPath} (exit ${result.status})`);
+  }
+  return "git initialized";
 }
 
 function applyBaseTemplate(targetPath, plan) {

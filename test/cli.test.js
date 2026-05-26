@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { spawnSync as spawnSyncRaw } from "node:child_process";
+import path from "node:path";
 
 import {
   parseArgs,
@@ -11,6 +15,7 @@ import {
   buildHelpText,
   detectProjectType,
   buildValidateReport,
+  initGit,
 } from "../src/cli.js";
 
 test("parseArgs reads command, target path and flags", () => {
@@ -165,4 +170,23 @@ test("buildCreateRepoPlan rejects invalid repository names", () => {
 
   const valid2 = buildCreateRepoPlan({ name: "My_Project-123" });
   assert.equal(valid2.ok, true);
+});
+
+test("initGit creates a real git repository where git status succeeds", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "devagent-initgit-"));
+  try {
+    const msg = initGit(dir);
+    assert.ok(
+      msg.includes("initialized"),
+      `expected message to include 'initialized', got: ${msg}`
+    );
+    const status = spawnSyncRaw("git", ["status"], { cwd: dir, stdio: "pipe" });
+    assert.equal(
+      status.status,
+      0,
+      `git status should exit 0 in a real repo, got: ${status.status}\nstderr: ${status.stderr?.toString()}`
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
