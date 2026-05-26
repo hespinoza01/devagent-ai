@@ -10,9 +10,9 @@ const TEMPLATE_ROOT = path.resolve(__dirname, "../templates/template-v1");
 
 const BASE_SCOPES = ["git", "codegraph", "agents", "hooks", "opencode", "claude"];
 
+const SUBCOMMANDS = { module: ["add"] };
+
 export function parseArgs(argv) {
-  // Two-token subcommands: map command -> list of valid subcommands
-  const SUBCOMMANDS = { module: ["add"] };
   const args = [...argv];
   const command = args.shift() || "help";
   let subcommand = null;

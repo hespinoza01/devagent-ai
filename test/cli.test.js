@@ -124,10 +124,24 @@ test("buildHelpText includes command docs and parameters", () => {
   assert.equal(help.includes("devagent doctor [--strict]"), true);
 });
 
-test("parseArgs handles module add subcommand without treating subcommand as path", () => {
+test("parseArgs: module add sets subcommand field and extracts path correctly", () => {
   const parsed = parseArgs(["module", "add", ".", "--name", "react-quality"]);
   assert.equal(parsed.command, "module");
   assert.equal(parsed.subcommand, "add");
   assert.equal(parsed.targetPath, ".");
   assert.equal(parsed.flags.name, "react-quality");
+});
+
+test("parseArgs: module add defaults path to dot when no path given", () => {
+  const parsed = parseArgs(["module", "add", "--name", "react-quality"]);
+  assert.equal(parsed.subcommand, "add");
+  assert.equal(parsed.targetPath, ".");
+  assert.equal(parsed.flags.name, "react-quality");
+});
+
+test("parseArgs: module without subcommand leaves subcommand null", () => {
+  const parsed = parseArgs(["module"]);
+  assert.equal(parsed.command, "module");
+  assert.equal(parsed.subcommand, null);
+  assert.equal(parsed.targetPath, ".");
 });
