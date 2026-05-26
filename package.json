@@ -1,0 +1,25 @@
+{
+  "name": "devagent-ai",
+  "version": "0.1.0",
+  "description": "CLI to bootstrap agent-driven project templates",
+  "type": "module",
+  "bin": {
+    "devagent": "bin/devagent.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check bin/devagent.js && node --check src/cli.js && node --check src/postinstall.js && node --check scripts/postinstall.js",
+    "postinstall": "node scripts/postinstall.js",
+    "install:cli": "node bin/devagent.js install",
+    "install:cli:unix": "sh installers/install.sh",
+    "install:cli:win": "powershell -ExecutionPolicy Bypass -File installers/install.ps1",
+    "uninstall:cli": "node bin/devagent.js uninstall",
+    "uninstall:cli:unix": "sh installers/uninstall.sh",
+    "uninstall:cli:win": "powershell -ExecutionPolicy Bypass -File installers/uninstall.ps1",
+    "doctor": "node bin/devagent.js doctor --strict"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

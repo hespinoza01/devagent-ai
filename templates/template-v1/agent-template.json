@@ -1,0 +1,19 @@
+{
+  "name": "devagent-template",
+  "version": "v1",
+  "runners": ["opencode", "claude-code"],
+  "modules": ["react-quality", "dotnet-quality"],
+  "files": [
+    ".agents/START_HERE.md",
+    ".agents/STATE.md",
+    ".agents/NEXT_STEPS.md",
+    ".agents/DECISIONS.md",
+    ".agents/AGENT_BOOTSTRAP_PROMPT.md",
+    ".opencode/opencode.json",
+    ".claude/commands/agent-start.md",
+    ".claude/commands/agent-end.md",
+    ".codegraph/config.json",
+    "scripts/hooks/pre-commit",
+    "Makefile.agent.mk"
+  ]
+}

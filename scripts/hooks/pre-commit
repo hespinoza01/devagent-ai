@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+
+staged_files=$(git diff --cached --name-only)
+[ -z "$staged_files" ] && exit 0
+
+if printf '%s\n' "$staged_files" | grep -qv '^.agents/'; then
+  if ! printf '%s\n' "$staged_files" | grep -q '^.agents/'; then
+    echo "WARNING: no detecto cambios staged en .agents/"
+    echo "Sugerencia: ejecuta 'make agent-save'"
+  fi
+fi
+
+exit 0
