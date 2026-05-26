@@ -145,3 +145,24 @@ test("parseArgs: module without subcommand leaves subcommand null", () => {
   assert.equal(parsed.subcommand, null);
   assert.equal(parsed.targetPath, ".");
 });
+
+test("buildCreateRepoPlan rejects invalid repository names", () => {
+  const traversal = buildCreateRepoPlan({ name: "../etc/passwd" });
+  assert.equal(traversal.ok, false);
+  assert.ok(traversal.error.includes("invalid"), `expected error to include 'invalid', got: ${traversal.error}`);
+
+  const absolute = buildCreateRepoPlan({ name: "/tmp/evil" });
+  assert.equal(absolute.ok, false);
+
+  const spaces = buildCreateRepoPlan({ name: "my repo" });
+  assert.equal(spaces.ok, false);
+
+  const dotdot = buildCreateRepoPlan({ name: "..bad" });
+  assert.equal(dotdot.ok, false);
+
+  const valid = buildCreateRepoPlan({ name: "my-repo.v2" });
+  assert.equal(valid.ok, true);
+
+  const valid2 = buildCreateRepoPlan({ name: "My_Project-123" });
+  assert.equal(valid2.ok, true);
+});

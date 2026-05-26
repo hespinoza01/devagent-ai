@@ -88,6 +88,9 @@ export function buildCreateRepoPlan(flags) {
   if (!repoName) {
     return { ok: false, error: "missing repository name" };
   }
+  if (!/^[a-zA-Z0-9._-]+$/.test(repoName) || repoName.startsWith(".")) {
+    return { ok: false, error: "invalid repository name: only letters, numbers, hyphens, underscores, dots allowed" };
+  }
   return {
     ok: true,
     repoName,
